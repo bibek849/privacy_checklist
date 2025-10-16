@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Settings Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .intro {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section-icon {
+            font-size: 2.5em;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .checklist-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .checklist-item.checked .checkbox::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .checklist-item.checked {
+            opacity: 0.6;
+        }
+
+        .checklist-item.checked .item-text {
+            text-decoration: line-through;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-detail {
+            font-size: 0.95em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .priority {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .priority-high {
+            background: #fee;
+            color: #c00;
+        }
+
+        .priority-medium {
+            background: #ffeaa7;
+            color: #d63031;
+        }
+
+        .priority-low {
+            background: #dfe6e9;
+            color: #2d3436;
+        }
+
+        .progress-container {
+            position: sticky;
+            top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            z-index: 100;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .progress-percent {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .tips-box {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border-left: 5px solid #2196F3;
+        }
+
+        .tips-box h3 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .tips-box ul {
+            list-style: none;
+        }
+
+        .tips-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #333;
+        }
+
+        .tips-box li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔒 Privacy Settings Checklist</h1>
+            <p>Take control of your digital footprint</p>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Protect yourself from data mining!</strong> This checklist provides actionable steps to minimize your digital surveillance and take back control of your personal information. Check off each item as you complete it.</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-text">Your Progress</span>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Mobile & Location Settings -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📱</span>
+                    <h2 class="section-title">Mobile & Location Settings</h2>
+                </div>
+                <ul class="checklist" id="mobile-checklist">
+                    <li class="checklist-item" data-category="mobile">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Disable precise location tracking <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Go to Settings → Privacy → Location Services. Set apps to "While Using" or "Never" instead of "Always". Use approximate location when available.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="mobile">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Review app permissions regularly <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Check which apps have access to your location, camera, microphone, and contacts. Remove unnecessary permissions.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="mobile">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Turn off ad tracking <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">iOS: Settings → Privacy → Tracking → "Allow Apps to Request to Track" OFF. Android: Settings → Privacy → Ads → "Delete advertising ID".</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="mobile">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Disable location history <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">For Google: myactivity.google.com → Delete location history. For Apple: Settings → Privacy → Location Services → System Services → Significant Locations → Turn off.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Social Media Privacy -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🌐</span>
+                    <h2 class="section-title">Social Media Privacy</h2>
+                </div>
+                <ul class="checklist" id="social-checklist">
+                    <li class="checklist-item" data-category="social">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Make profiles private <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Set accounts to private so only approved followers can see your content. Review who can find you via email/phone.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="social">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Opt out of targeted advertising <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Facebook: Settings → Ads → Ad Preferences → Turn off categories. Instagram, Twitter, TikTok have similar settings.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="social">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Limit data sharing with third parties <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Review "Apps and Websites" sections to see which third-party services have access to your social media data. Remove unused connections.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="social">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Turn off face recognition <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Disable facial recognition features that automatically tag you in photos across platforms.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="social">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Review tagged photos and posts <span class="priority priority-low">LOW</span></div>
+                            <div class="item-detail">Enable tag review so you can approve/deny tags before they appear on your profile.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Browser & Search Privacy -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🔍</span>
+                    <h2 class="section-title">Browser & Search Privacy</h2>
+                </div>
+                <ul class="checklist" id="browser-checklist">
+                    <li class="checklist-item" data-category="browser">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Use privacy-focused search engines <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Switch to DuckDuckGo, Brave Search, or Startpage instead of Google to avoid search tracking.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="browser">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Block third-party cookies <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Chrome: Settings → Privacy and Security → Cookies → "Block third-party cookies". Similar settings in Firefox, Safari, Edge.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="browser">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Install privacy extensions <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Add uBlock Origin (ad blocker), Privacy Badger (tracker blocker), and HTTPS Everywhere to your browser.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="browser">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Clear browsing data regularly <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Manually clear cookies, cache, and browsing history weekly, or set your browser to do this automatically.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="browser">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Enable "Do Not Track" <span class="priority priority-low">LOW</span></div>
+                            <div class="item-detail">While not always honored by websites, enable DNT in browser settings as an additional signal.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Account & Data Management -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">⚙️</span>
+                    <h2 class="section-title">Account & Data Management</h2>
+                </div>
+                <ul class="checklist" id="account-checklist">
+                    <li class="checklist-item" data-category="account">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Download your data archives <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Use tools like Google Takeout, Facebook's "Download Your Information", etc. to see what data companies have on you.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="account">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Delete unused accounts <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Close old accounts you no longer use. Visit JustDeleteMe.xyz for direct links to account deletion pages.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="account">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Enable two-factor authentication <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Add an extra layer of security to prevent unauthorized access. Use authenticator apps rather than SMS when possible.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="account">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Use unique passwords <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Never reuse passwords. Use a password manager like Bitwarden, 1Password, or LastPass to generate and store strong unique passwords.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="account">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Review connected apps quarterly <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Check Google, Facebook, Twitter, etc. for third-party apps with access to your accounts. Remove what you don't recognize or use.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Email & Communication -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📧</span>
+                    <h2 class="section-title">Email & Communication</h2>
+                </div>
+                <ul class="checklist" id="email-checklist">
+                    <li class="checklist-item" data-category="email">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Unsubscribe from marketing emails <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Use "unsubscribe" links or tools like Unroll.me to batch-unsubscribe from unwanted newsletters and reduce data collection.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="email">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Use email aliases <span class="priority priority-low">LOW</span></div>
+                            <div class="item-detail">Services like SimpleLogin or Firefox Relay let you create disposable email addresses to sign up for services without exposing your real email.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="email">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Disable email tracking pixels <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Use email clients or extensions that block tracking pixels (Ugly Email, PixelBlock) that tell senders when you open emails.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="email">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Consider encrypted email <span class="priority priority-low">LOW</span></div>
+                            <div class="item-detail">For sensitive communications, explore ProtonMail or Tutanota which offer end-to-end encryption.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Smart Home & IoT -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🏠</span>
+                    <h2 class="section-title">Smart Home & IoT Devices</h2>
+                </div>
+                <ul class="checklist" id="iot-checklist">
+                    <li class="checklist-item" data-category="iot">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Disable voice assistants when not in use <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Mute microphones on Alexa, Google Home, Siri devices when you're not actively using them. Delete voice recordings periodically.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="iot">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Update smart device firmware <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Keep all IoT devices updated with the latest security patches to prevent vulnerabilities.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="iot">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Change default passwords <span class="priority priority-high">HIGH</span></div>
+                            <div class="item-detail">Never leave smart devices with factory default passwords. Set strong, unique passwords for each device.</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item" data-category="iot">
+                        <div class="checkbox"></div>
+                        <div class="item-content">
+                            <div class="item-text">Review smart TV privacy settings <span class="priority priority-medium">MEDIUM</span></div>
+                            <div class="item-detail">Disable ACR (Automatic Content Recognition) and viewing data collection on your smart TV. Opt out of personalized ads.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 Pro Tips for Maximum Privacy</h3>
+                <ul>
+                    <li>Regularly audit your privacy settings (quarterly at minimum)</li>
+                    <li>Be skeptical of "free" services - if you're not paying, you're the product</li>
+                    <li>Read privacy policies before signing up for new services</li>
+                    <li>Consider using a VPN when on public Wi-Fi networks</li>
+                    <li>Educate family members, especially children, about digital privacy</li>
+                    <li>Think before you share - once data is online, it's hard to fully delete</li>
+                    <li>Support regulations and companies that prioritize user privacy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const checklistItems = document.querySelectorAll('.checklist-item');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+
+        // Load saved progress from memory
+        const savedProgress = {};
+
+        function updateProgress() {
+            const checkedCount = document.querySelectorAll('.checklist-item.checked').length;
+            const totalCount = checklistItems.length;
+            const percentage = Math.round((checkedCount / totalCount) * 100);
+            
+            progressFill.style.width = percentage + '%';
+            progressPercent.textContent = percentage + '%';
+            
+            // Save progress
+            checklistItems.forEach((item, index) => {
+                savedProgress[index] = item.classList.contains('checked');
+            });
+        }
+
+        checklistItems.forEach((item, index) => {
+            // Restore saved state
+            if (savedProgress[index]) {
+                item.classList.add('checked');
+            }
+
+            item.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                updateProgress();
+            });
+        });
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>
